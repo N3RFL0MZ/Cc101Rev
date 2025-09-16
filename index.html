@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEUST Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: black;
+      background-image:url("images (2).jpeg");
+    }
+    .center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    h1 {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    button {
+      padding: 20px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+    .blue-btn {
+      background: blue;
+      color: white;
+    }
+    .blue-btn:active {
+      box-shadow: 0 0 20px green; 
+      transform: scale(0.95);
+    }
+    .red-btn {
+      background: red;
+      color: white;
+    }
+    .red-btn:active {
+      box-shadow: 0 0 20px red;
+      transform: scale(0.95);
+    }
+  .quiz-box {
+  background: black;
+  color: lime;
+  padding: 30px;
+  border-radius: 15px;
+  border: 2px solid white; /* white outline */
+  box-shadow: 0 4px 8px blue; /* match shadow */
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.controls-box {
+  background: black;
+  color: lime;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid white;
+  box-shadow: 0 4px 8px blue;
+  margin-top: 20px;
+  display: inline-block;
+  text-align: center;
+}
+    #quiz-page {
+      display: none;
+      padding: 20px;
+    }
+    .question {
+      margin: 20px 0;
+      text-align: left;
+    }
+    .choices {
+      margin-left: 20px;
+      text-align: left;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #try-again-btn {
+      display: none; 
+    }
+  </style>
+</head>
+<body>
+
+
+<div id="welcome-page" class="center">
+  <div style="background: black; color: lime; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px blue; text-align: center;">
+<img src="Bruh.jpg" alt="error" width="300" height="300"> 
+    <strong>
+      <h0>WELCOME BSIT-1F</h0>
+    </strong>
+    <h1>CC-101 Reviewer</h1>
+    <button class="blue-btn" onclick="startQuiz()">Start</button>
+  </div>
+  <strong>
+  <h0>By: Louie Madrid</h0></strong>
+</div>
+
+  <!-- Quiz Page -->
+<div id="quiz-page" class="center">
+  <div class="quiz-box">
+    <h2>CC-101 Questions</h2>
+    <form id="quiz-form"></form>
+  </div>
+
+  <div class="controls-box">
+    <button type="button" class="blue-btn" onclick="submitQuiz()">Submit</button>
+    <div id="result"></div>
+    <button id="try-again-btn" class="red-btn" onclick="tryAgain()">Try Again</button>
+  </div>
+</div>
+
+  <script>
+    const questionsBank = [
+  { 
+    question: "What is an algorithm?", 
+    choices: ["A. A hardware device", "B. A step-by-step procedure to solve a problem", "C. A flowchart symbol", "D. A computer program"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is NOT a characteristic of a good algorithm?", 
+    choices: ["A. Finiteness", "B. Ambiguity", "C. Clarity", "D. Definiteness"], 
+    answer: "B" 
+  },
+  { 
+    question: "What is the main purpose of pseudocode?", 
+    choices: ["A. To execute directly", "B. To outline algorithms in simple language", "C. To draw system diagrams", "D. To replace hardware"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which flowchart symbol is used for Start and End?", 
+    choices: ["A. Oval", "B. Rectangle", "C. Diamond", "D. Parallelogram"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which flowchart symbol represents a process or action?", 
+    choices: ["A. Oval", "B. Rectangle", "C. Diamond", "D. Parallelogram"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which flowchart symbol is used for input or output?", 
+    choices: ["A. Oval", "B. Diamond", "C. Parallelogram", "D. Rectangle"], 
+    answer: "C" 
+  },
+  { 
+    question: "Which flowchart symbol is used for decision making?", 
+    choices: ["A. Oval", "B. Rectangle", "C. Diamond", "D. Parallelogram"], 
+    answer: "C" 
+  },
+  { 
+    question: "In pseudocode, what does READ mean?", 
+    choices: ["A. Stop program", "B. Output data", "C. Take input from user", "D. Store variable"], 
+    answer: "C" 
+  },
+  { 
+    question: "In pseudocode, what does WRITE mean?", 
+    choices: ["A. Print or display output", "B. Take input", "C. Stop loop", "D. Store data"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which of the following is TRUE about pseudocode?", 
+    choices: ["A. It must follow strict programming syntax", "B. It is language-independent", "C. It cannot use loops", "D. It is executed directly"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is an advantage of flowcharts?", 
+    choices: ["A. They make logic visual", "B. They are programming languages", "C. They run faster than pseudocode", "D. They replace code"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which must every flowchart have?", 
+    choices: ["A. At least one Start and one End", "B. At least three decisions", "C. Only rectangles", "D. At least ten steps"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is the correct order of problem solving?", 
+    choices: ["A. Flowchart → Algorithm → Program", "B. Algorithm → Pseudocode → Flowchart → Program", "C. Code → Flowchart → Algorithm", "D. Hardware → Algorithm → Flowchart"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which pseudocode loop checks the condition first?", 
+    choices: ["A. FOR", "B. WHILE", "C. REPEAT UNTIL", "D. IF"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which pseudocode loop executes at least once?", 
+    choices: ["A. FOR", "B. WHILE", "C. REPEAT UNTIL", "D. IF"], 
+    answer: "C" 
+  },
+  { 
+    question: "What does the diamond symbol in a flowchart represent?", 
+    choices: ["A. Start/End", "B. Input/Output", "C. Decision", "D. Process"], 
+    answer: "C" 
+  },
+  { 
+    question: "What does the parallelogram symbol in a flowchart represent?", 
+    choices: ["A. Process", "B. Decision", "C. Start/End", "D. Input/Output"], 
+    answer: "D" 
+  },
+  { 
+    question: "Which is the main purpose of algorithms?", 
+    choices: ["A. To execute hardware", "B. To provide a clear step-by-step solution", "C. To show images", "D. To compile programs"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is TRUE about flowcharts?", 
+    choices: ["A. They use standard symbols to show logic flow", "B. They are always text only", "C. They cannot show decisions", "D. They must start with a rectangle"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is the main difference between pseudocode and flowchart?", 
+    choices: ["A. Pseudocode is visual, flowchart is text", "B. Pseudocode is text, flowchart is visual", "C. Both are programming code", "D. Both are hardware diagrams"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is an advantage of pseudocode?", 
+    choices: ["A. It is language dependent", "B. It helps plan before coding", "C. It is difficult to change", "D. It executes directly"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is an example of a pseudocode keyword?", 
+    choices: ["A. PRINT", "B. Diamond", "C. Oval", "D. Rectangle"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is NOT an algorithm property?", 
+    choices: ["A. Input", "B. Output", "C. Ambiguity", "D. Definiteness"], 
+    answer: "C" 
+  },
+  { 
+    question: "Which is a reason to use flowcharts in teamwork?", 
+    choices: ["A. They hide logic", "B. They make processes easier to visualize", "C. They execute faster", "D. They replace hardware"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is TRUE about algorithms?", 
+    choices: ["A. They must end after finite steps", "B. They never require inputs", "C. They replace flowcharts", "D. They are always written in Java"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which pseudocode statement is used for decision?", 
+    choices: ["A. FOR", "B. LOOP", "C. IF", "D. PRINT"], 
+    answer: "C" 
+  },
+  { 
+    question: "Which is NOT a flowchart guideline?", 
+    choices: ["A. Use arrows to show direction", "B. One Start and one End", "C. Label decision branches", "D. Randomly place symbols"], 
+    answer: "D" 
+  },
+  { 
+    question: "What is the purpose of using pseudocode before coding?", 
+    choices: ["A. To save execution time", "B. To clarify logic before programming", "C. To replace flowcharts", "D. To generate machine code"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is the role of rectangles in flowcharts?", 
+    choices: ["A. Decision", "B. Process/Action", "C. Start/End", "D. Input/Output"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is the role of ovals in flowcharts?", 
+    choices: ["A. Start/End", "B. Decision", "C. Input/Output", "D. Process"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is the main advantage of writing algorithms before coding?", 
+    choices: ["A. To skip debugging", "B. To clarify logic before programming", "C. To make code run faster", "D. To replace flowcharts"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is the main disadvantage of flowcharts?", 
+    choices: ["A. They require drawing tools", "B. They are easy to understand", "C. They use standard symbols", "D. They show decisions clearly"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is NOT a benefit of pseudocode?", 
+    choices: ["A. Easy to modify", "B. Independent of language", "C. Always executable directly", "D. Helps plan logic"], 
+    answer: "C" 
+  },
+  { 
+    question: "What does a connector symbol in flowcharts do?", 
+    choices: ["A. Shows Start", "B. Connects flow across pages", "C. Represents input", "D. Represents process"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which keyword in pseudocode is used for repetition?", 
+    choices: ["A. IF", "B. FOR", "C. PRINT", "D. END"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which keyword in pseudocode is used for selection?", 
+    choices: ["A. LOOP", "B. CASE", "C. IF", "D. WHILE"], 
+    answer: "C" 
+  },
+  { 
+    question: "Which flowchart symbol is usually the first in a diagram?", 
+    choices: ["A. Rectangle", "B. Diamond", "C. Oval", "D. Parallelogram"], 
+    answer: "C" 
+  },
+  { 
+    question: "In pseudocode, which statement is used to stop a loop early?", 
+    choices: ["A. EXIT", "B. PRINT", "C. READ", "D. INPUT"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is the main purpose of the diamond in flowcharts?", 
+    choices: ["A. Start/End", "B. Input", "C. Branching logic", "D. Process"], 
+    answer: "C" 
+  },
+  { 
+    question: "Which is an example of an algorithm in daily life?", 
+    choices: ["A. Drawing symbols", "B. A recipe for cooking", "C. A hardware manual", "D. An operating system"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is TRUE about algorithms?", 
+    choices: ["A. They always use flowcharts", "B. They may have multiple solutions", "C. They cannot be written in English", "D. They must be infinite"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which symbol in flowcharts represents input or output?", 
+    choices: ["A. Diamond", "B. Parallelogram", "C. Oval", "D. Rectangle"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is the role of comments in pseudocode?", 
+    choices: ["A. To show hardware steps", "B. To explain logic for humans", "C. To execute code", "D. To draw flowcharts"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is a limitation of pseudocode?", 
+    choices: ["A. It is not standardized", "B. It is easy to understand", "C. It is language-independent", "D. It clarifies logic"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is NOT a flowchart symbol?", 
+    choices: ["A. Diamond", "B. Triangle", "C. Rectangle", "D. Parallelogram"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is the output of this pseudocode? READ n; IF n mod 2 = 0 THEN PRINT 'Even' ELSE PRINT 'Odd'", 
+    choices: ["A. Checks prime", "B. Checks odd/even", "C. Checks largest", "D. Checks negative"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is the main benefit of algorithms in problem solving?", 
+    choices: ["A. They guarantee clear steps", "B. They replace hardware", "C. They remove coding", "D. They produce diagrams"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is the purpose of START and END symbols in flowcharts?", 
+    choices: ["A. To show loops", "B. To mark beginning and termination", "C. To show input", "D. To display output"], 
+    answer: "B" 
+  },
+  { 
+    question: "Which is an example of pseudocode output statement?", 
+    choices: ["A. PRINT 'Hello'", "B. START", "C. DIAMOND", "D. RECTANGLE"], 
+    answer: "A" 
+  },
+  { 
+    question: "Which is a similarity between pseudocode and flowcharts?", 
+    choices: ["A. Both are programming languages", "B. Both represent algorithms", "C. Both are hardware designs", "D. Both must follow strict syntax"], 
+    answer: "B" 
+  }
+];
+
+
+
+    let currentQuestions = [];
+
+    function startQuiz() {
+      document.getElementById("welcome-page").style.display = "none";
+      document.getElementById("quiz-page").style.display = "block";
+      generateQuiz();
+    }
+
+    function generateQuiz() {
+      const quizForm = document.getElementById("quiz-form");
+      quizForm.innerHTML = "";
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("try-again-btn").style.display = "none"; // hide again on new quiz
+
+      // Random picks
+      currentQuestions = questionsBank.sort(() => 0.10 - Math.random()).slice(0, 10);
+
+      currentQuestions.forEach((q, index) => {
+        let questionHTML = `<div class="question"><p><b>Q${index + 1}:</b> ${q.question}</p>`;
+        q.choices.forEach(choice => {
+          questionHTML += `
+            <div class="choices">
+              <label><input type="radio" name="q${index}" value="${choice.charAt(0)}"> ${choice}</label>
+            </div>`;
+        });
+        questionHTML += `</div>`;
+        quizForm.innerHTML += questionHTML;
+      });
+    }
+
+    function submitQuiz() {
+      const answers = document.querySelectorAll("input[type=radio]:checked");
+      let score = 0;
+      let correctNumbers = [];
+      let wrongNumbers = [];
+
+      answers.forEach((answer, index) => {
+        const questionIndex = parseInt(answer.name.replace("q", ""));
+        const question = currentQuestions[questionIndex];
+        if (answer.value === question.answer) {
+          score++;
+          correctNumbers.push(questionIndex + 1);
+        } else {
+          wrongNumbers.push(questionIndex + 1);
+        }
+      });
+
+      let result = `Your Score: ${score} / ${currentQuestions.length}<br>`;
+      if (correctNumbers.length > 0) {
+        result += `Correct: ${correctNumbers.join(", ")}<br>`;
+      }
+      if (wrongNumbers.length > 0) {
+        result += `Wrong: ${wrongNumbers.join(", ")}`;
+      }
+
+      document.getElementById("result").innerHTML = result;
+      document.getElementById("try-again-btn").style.display = "inline-block"; // show Try Again only now
+    }
+
+    function tryAgain() {
+      generateQuiz();
+    }
+  </script>
+
+</body>
+</html>
